@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M256 Browser Viewer</title>
+<style>
+:root { color-scheme: dark; font: 16px/1.5 system-ui,sans-serif; background:#101718; color:#edf3f2; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { max-width:1000px; margin:auto; padding:clamp(16px,4vw,44px); }
+h1 { margin:0; font-size:clamp(1.65rem,4vw,2.5rem); }
+h2 { font-size:1.1rem; margin:0 0 10px; }
+p { margin:6px 0 16px; color:#bfcfcb; }
+.panel { margin-top:12px; background:#192427; border:1px solid #39494b; border-radius:12px; padding:16px; }
+.row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+button { font:inherit; padding:7px 12px; color:inherit; background:#253639; border:1px solid #576c6e; border-radius:7px; cursor:pointer; }
+button.primary { background:#a9e6ce; border-color:#a9e6ce; color:#112822; font-weight:650; }
+button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:2px solid #a9e6ce; outline-offset:3px; }
+label { display:block; font-weight:600; margin:12px 0 4px; }
+textarea { width:100%; display:block; margin-bottom:8px; padding:9px; color:inherit; background:#0d1517; border:1px solid #576c6e; border-radius:7px; font: .8rem/1.4 ui-monospace,monospace; resize:vertical; }
+video { width:100%; max-height:70vh; background:#080d0e; border-radius:8px; margin-top:10px; }
+#status { min-height:1.5em; margin-bottom:0; overflow-wrap:anywhere; }
+</style>
+<script src="viewer.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>M256 Browser Viewer</h1>
+  <p>Open this page on both computers. Keep the M256 plugged into the laptop running M256 Thermal Viewer. Use the same network on both computers.</p>
+  <div class="row">
+    <button id="share-mode" class="primary" type="button">Share from camera laptop</button>
+    <button id="view-mode" class="primary" type="button">Watch on university computer</button>
+    <button id="reset" type="button" hidden>End session</button>
+  </div>
+  <section id="share-panel" class="panel" hidden aria-labelledby="share-title">
+    <h2 id="share-title">Camera laptop</h2>
+    <p>Open the M256 app, connect the camera, then share just the Thermal Viewer window. Leave it open and use its controls to move the temperature cursor.</p>
+    <button id="start-share" type="button">Choose Thermal Viewer window</button>
+    <label for="invite">Invitation to send to the university computer</label>
+    <textarea id="invite" rows="3" readonly></textarea>
+    <button id="copy-invite" type="button" disabled>Copy invitation</button>
+    <label for="reply-in">Reply from the university computer</label>
+    <textarea id="reply-in" rows="3" spellcheck="false"></textarea>
+    <button id="connect" type="button" disabled>Connect viewer</button>
+  </section>
+  <section id="view-panel" class="panel" hidden aria-labelledby="view-title">
+    <h2 id="view-title">University computer</h2>
+    <label for="invite-in">Invitation from the camera laptop</label>
+    <textarea id="invite-in" rows="3" spellcheck="false"></textarea>
+    <button id="make-reply" type="button">Create reply</button>
+    <label for="reply">Reply to send back to the camera laptop</label>
+    <textarea id="reply" rows="3" readonly></textarea>
+    <button id="copy-reply" type="button" disabled>Copy reply</button>
+    <video id="video" autoplay muted playsinline controls hidden aria-label="Shared thermal viewer"></video>
+  </section>
+  <p id="status" role="status">Choose what this computer will do.</p>
+</main>
+</body>
+</html>
